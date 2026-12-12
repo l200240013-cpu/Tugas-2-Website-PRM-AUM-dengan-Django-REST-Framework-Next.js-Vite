@@ -30,6 +30,8 @@ class ProfilDetailView(generics.RetrieveAPIView):
     queryset = Profil.objects.all()
     serializer_class = ProfilSerializer
     permission_classes = [AllowAny]
+    def get_object(self):
+        return Profil.objects.first()
 
 
 # ==================================================
