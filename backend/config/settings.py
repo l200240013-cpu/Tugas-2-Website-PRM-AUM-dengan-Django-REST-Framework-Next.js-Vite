@@ -138,9 +138,12 @@ REST_FRAMEWORK = {
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ],
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_THROTTLE_RATES': {
+        'pesan': '5/hour',
+    },
 }
 
 SPECTACULAR_SETTINGS = {
-    'TITLE': 'API Website PRM/AUM',
+    'TITLE': 'API Website SD IPK Muhammadiyah Delanggu',
     'VERSION': '1.0.0',
 }
