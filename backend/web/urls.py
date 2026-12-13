@@ -1,71 +1,21 @@
-from django.urls import path
+from django.urls import include, path
+from rest_framework.routers import DefaultRouter
 
 from . import views
 
 app_name = "web"
 
+router = DefaultRouter()
+router.register("profil", views.ProfilViewSet, basename="profil")
+router.register("pengurus", views.PengurusViewSet, basename="pengurus")
+router.register("layanan", views.LayananViewSet, basename="layanan")
+router.register("berita", views.BeritaViewSet, basename="berita")
+router.register("agenda", views.AgendaViewSet, basename="agenda")
+router.register("tautan", views.TautanViewSet, basename="tautan")
+router.register("pesan", views.PesanViewSet, basename="pesan")
+router.register("kelola/berita", views.BeritaKelolaViewSet, basename="kelola-berita")
+router.register("kelola/pesan", views.PesanKelolaViewSet, basename="kelola-pesan")
+
 urlpatterns = [
-    # PROFIL
-    path(
-        "profil/",
-        views.ProfilDetailView.as_view(),
-        name="profil",
-    ),
-
-    # PENGURUS
-    path(
-        "pengurus/",
-        views.PengurusListView.as_view(),
-        name="pengurus",
-    ),
-
-    # LAYANAN
-    path(
-        "layanan/",
-        views.LayananListView.as_view(),
-        name="layanan",
-    ),
-    path(
-        "layanan/<slug:slug>/",
-        views.LayananDetailView.as_view(),
-        name="layanan-detail",
-    ),
-
-    # BERITA
-    path(
-        "berita/",
-        views.BeritaListView.as_view(),
-        name="berita",
-    ),
-    path(
-        "berita/<slug:slug>/",
-        views.BeritaDetailView.as_view(),
-        name="berita-detail",
-    ),
-
-    # AGENDA
-    path(
-        "agenda/",
-        views.AgendaListView.as_view(),
-        name="agenda",
-    ),
-
-    # PESAN
-    path(
-        "pesan/",
-        views.PesanCreateView.as_view(),
-        name="pesan",
-    ),
-    path(
-        "pesan/admin/",
-        views.PesanAdminListView.as_view(),
-        name="pesan-admin",
-    ),
-
-    # TAUTAN
-    path(
-        "tautan/",
-        views.TautanListView.as_view(),
-        name="tautan",
-    ),
+    path("", include(router.urls)),
 ]
