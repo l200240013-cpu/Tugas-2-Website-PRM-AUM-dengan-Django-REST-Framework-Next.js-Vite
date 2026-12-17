@@ -1,0 +1,200 @@
+
+import json
+from pathlib import Path
+
+from django.core.management.base import BaseCommand, CommandError
+from django.db import transaction
+from django.utils.dateparse import parse_datetime
+
+from web.models import (
+    Profil,
+    Pengurus,
+    Layanan,
+    Berita,
+    Agenda,
+    Tautan,
+)
+
+
+class Command(BaseCommand):
+    help = "Mengisi database dari file seed_data.json"
+
+    def handle(self, *args, **options):
+        file_json = (
+            Path(__file__).resolve().parents[2]
+            / "seed"
+            / "seed_data.json"
+        )
+
+        if not file_json.exists():
+            raise CommandError(
+                f"File JSON tidak ditemukan: {file_json}"
+            )
+
+        try:
+            with file_json.open("r", encoding="utf-8") as file:
+                data = json.load(file)
+        except json.JSONDecodeError as error:
+            raise CommandError(
+                f"Format JSON tidak valid: {error}"
+            )
+
+        with transaction.atomic():
+            if data.get("profil"):
+                self.seed_profil(data["profil"])
+
+            self.seed_pengurus(data.get("pengurus", []))
+            self.seed_layanan(data.get("layanan", []))
+            self.seed_berita(data.get("berita", []))
+            self.seed_agenda(data.get("agenda", []))
+            self.seed_tautan(data.get("tautan", []))
+
+        self.stdout.write(
+            self.style.SUCCESS(
+                "Semua seed data berhasil diproses."
+            )
+        )
+
+    def seed_profil(self, data):
+        # Profil hanya boleh satu.
+        profil = Profil.objects.first()
+
+        if profil is None:
+            profil = Profil()
+
+        fields = [
+            "nama",
+            "nama_singkat",
+            "organisasi_induk",
+            "tagline",
+            "tentang",
+            "sejarah",
+            "visi",
+            "misi",
+            "alamat",
+            "telepon",
+            "email",
+            "jam_layanan",
+            "angka1_label",
+            "angka1_nilai",
+            "angka2_label",
+            "angka2_nilai",
+            "angka3_label",
+            "angka3_nilai",
+        ]
+
+        for field in fields:
+            if field in data:
+                setattr(profil, field, data[field])
+
+        profil.save()
+
+        self.stdout.write("Profil berhasil diproses.")
+
+    def seed_pengurus(self, daftar):
+        for item in daftar:
+            if not item.get("nama") or not item.get("jabatan"):
+                raise CommandError(
+                    "Pengurus harus memiliki nama dan jabatan."
+                )
+
+            Pengurus.objects.update_or_create(
+                nama=item["nama"],
+                jabatan=item["jabatan"],
+                periode=item.get("periode", ""),
+                defaults={
+                    "urutan": item.get("urutan", 0),
+                },
+            )
+
+        self.stdout.write("Pengurus berhasil diproses.")
+
+    def seed_layanan(self, daftar):
+        for item in daftar:
+            if not item.get("nama"):
+                raise CommandError(
+                    "Layanan harus memiliki nama."
+                )
+
+            Layanan.objects.update_or_create(
+                nama=item["nama"],
+                defaults={
+                    "ringkasan": item.get("ringkasan", ""),
+                    "deskripsi": item.get("deskripsi", ""),
+                    "urutan": item.get("urutan", 0),
+                },
+            )
+
+        self.stdout.write("Layanan berhasil diproses.")
+
+    def seed_berita(self, daftar):
+        for item in daftar:
+            if not item.get("judul"):
+                raise CommandError(
+                    "Berita harus memiliki judul."
+                )
+
+            defaults = {
+                "ringkasan": item.get("ringkasan", ""),
+                "isi": item.get("isi", ""),
+                "status": item.get("status", "draf"),
+            }
+
+            if item.get("tanggal_terbit"):
+                tanggal = parse_datetime(item["tanggal_terbit"])
+
+                if tanggal is None:
+                    raise CommandError(
+                        "Format tanggal berita tidak valid."
+                    )
+
+                defaults["tanggal_terbit"] = tanggal
+
+            Berita.objects.update_or_create(
+                judul=item["judul"],
+                defaults=defaults,
+            )
+
+        self.stdout.write("Berita berhasil diproses.")
+
+    def seed_agenda(self, daftar):
+        for item in daftar:
+            if not item.get("nama") or not item.get("waktu_mulai"):
+                raise CommandError(
+                    "Agenda harus memiliki nama dan waktu mulai."
+                )
+
+            waktu = parse_datetime(item["waktu_mulai"])
+
+            if waktu is None:
+                raise CommandError(
+                    "Format waktu agenda tidak valid."
+                )
+
+            Agenda.objects.update_or_create(
+                nama=item["nama"],
+                waktu_mulai=waktu,
+                defaults={
+                    "tempat": item.get("tempat", ""),
+                    "keterangan": item.get("keterangan", ""),
+                },
+            )
+
+        self.stdout.write("Agenda berhasil diproses.")
+
+    def seed_tautan(self, daftar):
+        for item in daftar:
+            if not item.get("nama") or not item.get("url"):
+                raise CommandError(
+                    "Tautan harus memiliki nama dan URL."
+                )
+
+            Tautan.objects.update_or_create(
+                url=item["url"],
+                defaults={
+                    "nama": item["nama"],
+                    "urutan": item.get("urutan", 0),
+                },
+            )
+
+        self.stdout.write("Tautan berhasil diproses.")
