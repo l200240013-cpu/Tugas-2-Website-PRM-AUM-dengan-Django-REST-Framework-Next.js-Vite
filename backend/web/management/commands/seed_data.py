@@ -89,22 +89,25 @@ class Command(BaseCommand):
         )
 
     def ambil_foto(self, nama_file):
-        """
-        Mencari file foto di dalam MEDIA_ROOT.
+        """Mencari file foto di dalam folder seed/seed_media.
         Mengembalikan Path jika ditemukan.
         """
 
         if not nama_file:
             return None
 
-        lokasi_foto = (
-            Path(settings.MEDIA_ROOT) / nama_file
+        folder_seed_media = (
+            Path(__file__).resolve().parents[2]
+            / "seed"
+            / "seed_media"
         ).resolve()
 
-        media_root = Path(settings.MEDIA_ROOT).resolve()
+        lokasi_foto = (
+            folder_seed_media / nama_file
+        ).resolve()
 
-        # Mencegah path keluar dari folder media.
-        if not lokasi_foto.is_relative_to(media_root):
+        # Mencegah path keluar dari folder seed_media.
+        if not lokasi_foto.is_relative_to(folder_seed_media):
             raise CommandError(
                 f"Lokasi foto tidak valid: {nama_file}"
             )
