@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+from django.conf import settings
+from django.core.files import File
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils.dateparse import parse_datetime
@@ -17,7 +19,7 @@ from web.models import (
 
 
 class Command(BaseCommand):
-    help = "Mengisi database dari file seed_data.json"
+    help = "Mengisi database dan media dari file seed_data.json"
 
     def handle(self, *args, **options):
         file_json = (
@@ -39,15 +41,46 @@ class Command(BaseCommand):
                 f"Format JSON tidak valid: {error}"
             )
 
+        if not isinstance(data, dict):
+            raise CommandError(
+                "Data JSON harus berupa object."
+            )
+
+        required_keys = [
+            "profil",
+            "pengurus",
+            "layanan",
+            "berita",
+            "agenda",
+            "tautan",
+        ]
+
+        for key in required_keys:
+            if key not in data:
+                raise CommandError(
+                    f"Bagian '{key}' tidak ditemukan dalam JSON."
+                )
+
+        if not isinstance(data["profil"], dict):
+            raise CommandError(
+                "Bagian profil harus berupa object."
+            )
+
+        for key in required_keys[1:]:
+            if not isinstance(data[key], list):
+                raise CommandError(
+                    f"Bagian '{key}' harus berupa list."
+                )
+
         with transaction.atomic():
             if data.get("profil"):
                 self.seed_profil(data["profil"])
 
-            self.seed_pengurus(data.get("pengurus", []))
-            self.seed_layanan(data.get("layanan", []))
-            self.seed_berita(data.get("berita", []))
-            self.seed_agenda(data.get("agenda", []))
-            self.seed_tautan(data.get("tautan", []))
+            self.seed_pengurus(data["pengurus"])
+            self.seed_layanan(data["layanan"])
+            self.seed_berita(data["berita"])
+            self.seed_agenda(data["agenda"])
+            self.seed_tautan(data["tautan"])
 
         self.stdout.write(
             self.style.SUCCESS(
@@ -55,8 +88,57 @@ class Command(BaseCommand):
             )
         )
 
+    def ambil_foto(self, nama_file):
+        """
+        Mencari file foto di dalam MEDIA_ROOT.
+        Mengembalikan Path jika ditemukan.
+        """
+
+        if not nama_file:
+            return None
+
+        lokasi_foto = (
+            Path(settings.MEDIA_ROOT) / nama_file
+        ).resolve()
+
+        media_root = Path(settings.MEDIA_ROOT).resolve()
+
+        # Mencegah path keluar dari folder media.
+        if not lokasi_foto.is_relative_to(media_root):
+            raise CommandError(
+                f"Lokasi foto tidak valid: {nama_file}"
+            )
+
+        if not lokasi_foto.is_file():
+            raise CommandError(
+                f"Foto tidak ditemukan: {lokasi_foto}"
+            )
+
+        return lokasi_foto
+
+    def simpan_foto(self, objek, field, nama_file):
+        """
+        Menghubungkan foto lokal ke ImageField.
+        Jika nama_file kosong, foto lama dipertahankan.
+        """
+
+        foto = self.ambil_foto(nama_file)
+
+        if foto is None:
+            return
+
+        image_field = getattr(objek, field)
+
+        with foto.open("rb") as file:
+            image_field.save(
+                foto.name,
+                File(file),
+                save=False,
+            )
+
+        objek.save(update_fields=[field])
+
     def seed_profil(self, data):
-        # Profil hanya boleh satu.
         profil = Profil.objects.first()
 
         if profil is None:
@@ -89,6 +171,12 @@ class Command(BaseCommand):
 
         profil.save()
 
+        self.simpan_foto(
+            profil,
+            "gambar_utama",
+            data.get("gambar_utama"),
+        )
+
         self.stdout.write("Profil berhasil diproses.")
 
     def seed_pengurus(self, daftar):
@@ -98,13 +186,19 @@ class Command(BaseCommand):
                     "Pengurus harus memiliki nama dan jabatan."
                 )
 
-            Pengurus.objects.update_or_create(
+            pengurus, _ = Pengurus.objects.update_or_create(
                 nama=item["nama"],
                 jabatan=item["jabatan"],
                 periode=item.get("periode", ""),
                 defaults={
                     "urutan": item.get("urutan", 0),
                 },
+            )
+
+            self.simpan_foto(
+                pengurus,
+                "foto",
+                item.get("foto"),
             )
 
         self.stdout.write("Pengurus berhasil diproses.")
@@ -116,13 +210,19 @@ class Command(BaseCommand):
                     "Layanan harus memiliki nama."
                 )
 
-            Layanan.objects.update_or_create(
+            layanan, _ = Layanan.objects.update_or_create(
                 nama=item["nama"],
                 defaults={
                     "ringkasan": item.get("ringkasan", ""),
                     "deskripsi": item.get("deskripsi", ""),
                     "urutan": item.get("urutan", 0),
                 },
+            )
+
+            self.simpan_foto(
+                layanan,
+                "gambar",
+                item.get("gambar"),
             )
 
         self.stdout.write("Layanan berhasil diproses.")
@@ -141,7 +241,9 @@ class Command(BaseCommand):
             }
 
             if item.get("tanggal_terbit"):
-                tanggal = parse_datetime(item["tanggal_terbit"])
+                tanggal = parse_datetime(
+                    item["tanggal_terbit"]
+                )
 
                 if tanggal is None:
                     raise CommandError(
@@ -150,9 +252,15 @@ class Command(BaseCommand):
 
                 defaults["tanggal_terbit"] = tanggal
 
-            Berita.objects.update_or_create(
+            berita, _ = Berita.objects.update_or_create(
                 judul=item["judul"],
                 defaults=defaults,
+            )
+
+            self.simpan_foto(
+                berita,
+                "gambar_sampul",
+                item.get("gambar_sampul"),
             )
 
         self.stdout.write("Berita berhasil diproses.")
@@ -164,7 +272,9 @@ class Command(BaseCommand):
                     "Agenda harus memiliki nama dan waktu mulai."
                 )
 
-            waktu = parse_datetime(item["waktu_mulai"])
+            waktu = parse_datetime(
+                item["waktu_mulai"]
+            )
 
             if waktu is None:
                 raise CommandError(
