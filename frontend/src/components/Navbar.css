@@ -1,0 +1,70 @@
+.navbar {
+  width: 100%;
+  min-height: 82px;
+  padding: 16px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeea;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #174d35;
+  text-decoration: none;
+}
+
+.navbar-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #176b45;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.navbar-school {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.navbar-school strong {
+  font-size: 15px;
+}
+
+.navbar-school span {
+  font-size: 12px;
+  color: #777;
+}
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #444;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #176b45;
+}
+
+.nav-link.active {
+  font-weight: 700;
+}
