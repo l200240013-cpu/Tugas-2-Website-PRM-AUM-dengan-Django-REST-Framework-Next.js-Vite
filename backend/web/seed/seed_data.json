@@ -1,27 +1,86 @@
 {
   "profil": {
-    "nama": "SD IPK Muhammadiyah Delanggu",
+    "nama": "SD ISLAM PROGRAM KHUSUS MUHAMMADIYAH DELANGGU",
     "nama_singkat": "SD IPK Muhammadiyah Delanggu",
-    "organisasi_induk": "Muhammadiyah",
+    "organisasi_induk": "Pimpinan Daerah Muhammadiyah (PDM) Kab. Klaten",
     "tagline": "",
     "tentang": "",
     "sejarah": "",
     "visi": "",
     "misi": "",
-    "alamat": "",
-    "telepon": "",
-    "email": "",
+    "alamat": "Jl Raya Delanggu Utara Ciran, Kec. Delanggu, Kab. Klaten, Prov. Jawa Tengah",
+    "telepon": "0272555143",
+    "email": "sdipkmuhammadiyah@gmail.com",
     "jam_layanan": "",
-    "angka1_label": "",
-    "angka1_nilai": "",
-    "angka2_label": "",
-    "angka2_nilai": "",
-    "angka3_label": "",
-    "angka3_nilai": ""
+    "angka1_label": "Jumlah Guru",
+    "angka1_nilai": "21",
+    "angka2_label": "Jumlah Siswa",
+    "angka2_nilai": "370",
+    "angka3_label": "Akreditasi",
+    "angka3_nilai": "A"
   },
   "pengurus": [],
   "layanan": [],
-  "berita": [],
+
+  "berita": [
+    {
+      "judul": "Jadwal Libur Semester Ganjil SDI PK Muhammadiyah Delanggu Tahun Pelajaran 2026/2027",
+      "ringkasan": "Libur semester ganjil dimulai 21 Desember 2026 hingga 3 Januari 2027 dan masuk kembali Senin, 4 Januari 2027.",
+      "isi": "SDI PK Muhammadiyah Delanggu mengumumkan jadwal libur semester ganjil yang dimulai pada 21 Desember 2026 sampai dengan 3 Januari 2027. Kegiatan belajar mengajar akan aktif kembali pada Senin, 4 Januari 2027.\n\nSekolah mengajak peserta didik memanfaatkan masa liburan untuk beristirahat, berkumpul bersama keluarga, jalan-jalan, serta menimba pengalaman melalui kegiatan positif.",
+      "status": "terbit",
+      "tanggal_terbit": "2026-12-21T08:00:00",
+      "gambar_sampul": "berita/berita1.png"
+    },
+    {
+      "judul": "Dokumentasi Pembagian Rapor Semester 1 Kelas 1 di SDI PK Muhammadiyah Delanggu",
+      "ringkasan": "Orang tua dan wali siswa kelas 1 mengikuti kegiatan pembagian rapor akhir semester 1 bersama wali kelas.",
+      "isi": "SDI PK Muhammadiyah Delanggu melaksanakan kegiatan pembagian rapor semester 1 sebagai bagian dari evaluasi hasil belajar peserta didik, termasuk dokumentasi pertemuan wali kelas dan orang tua di kelas 1.\n\nMelalui sesi komunikasi ini, guru dan orang tua dapat berdiskusi mengenai capaian akademik, perkembangan karakter, serta pendampingan belajar di rumah.",
+      "status": "terbit",
+      "tanggal_terbit": "2026-12-19T08:00:00",
+      "gambar_sampul": "berita/berita2.png"
+    },
+    {
+      "judul": "Peringatan Milad ke-114 Muhammadiyah di SDI PK Muhammadiyah Delanggu",
+      "ringkasan": "Civitas akademika memperingati Milad ke-114 Muhammadiyah pada 18 November 2026 dengan tema Bersama Satukan Bangsa.",
+      "isi": "SDI PK Muhammadiyah Delanggu memperingati Milad ke-114 Muhammadiyah pada 18 November 2026 dengan mengusung tema Bersama Satukan Bangsa.\n\nMomentum milad ini menjadi sarana menumbuhkan semangat persatuan, pengabdian, serta pengamalan nilai-nilai keislaman dan kemuhammadiyahan di lingkungan sekolah.",
+      "status": "terbit",
+      "tanggal_terbit": "2026-11-18T08:00:00",
+      "gambar_sampul": "berita/berita3.png"
+    },
+    {
+      "judul": "Pembukaan SPMB SDI PK Muhammadiyah Delanggu Tahun Pelajaran 2027/2028",
+      "ringkasan": "Pendaftaran siswa baru dibuka dalam beberapa gelombang dengan fasilitas ruang kelas ber-AC, laboratorium, perpustakaan, dan aula.",
+      "isi": "SDI PK Muhammadiyah Delanggu membuka Sistem Penerimaan Siswa Baru (SPMB) Tahun Pelajaran 2027/2028 yang terbagi dalam Gelombang Inden (Juli–Oktober), Gelombang 1 (November–Desember), dan Gelombang 2 (Januari–kuota terpenuhi).\n\nSekolah menyediakan fasilitas pendukung seperti ruang kelas ber-AC, lapangan olahraga, perpustakaan, tempat ibadah, lab bahasa, lab komputer, dan aula sekolah, dengan syarat pendaftaran berupa fotokopi KK, fotokopi akta kelahiran, serta pengisian formulir pendaftaran.",
+      "status": "terbit",
+      "tanggal_terbit": "2026-11-02T08:00:00",
+      "gambar_sampul": "berita/berita4.png"
+    },
+    {
+      "judul": "Keseruan Hari Ke-4 Class Meeting di Halaman SDI PK Muhammadiyah Delanggu",
+      "ringkasan": "Siswa mengikuti rangkaian lomba dan aktivitas kebersamaan pada hari keempat class meeting menjelang akhir semester.",
+      "isi": "Suasana penuh semangat mewarnai pelaksanaan hari keempat class meeting di halaman SDI PK Muhammadiyah Delanggu. Peserta didik berpartisipasi aktif dalam kegiatan olahraga dan permainan kelompok sambil saling memberi dukungan.\n\nKegiatan jeda semester ini mempererat sportivitas, kerja sama tim, dan keakraban antarsiswa sebelum memasuki masa libur.",
+      "status": "terbit",
+      "tanggal_terbit": "2026-12-16T08:00:00",
+      "gambar_sampul": "berita/berita5.png"
+    },
+    {
+      "judul": "Upacara Peringatan Hari Pahlawan di SDI PK Muhammadiyah Delanggu",
+      "ringkasan": "Peserta didik mengikuti upacara penghormatan dan pengibaran bendera untuk meneladani jasa para pahlawan.",
+      "isi": "SDI PK Muhammadiyah Delanggu menggelar upacara peringatan Hari Pahlawan di halaman sekolah dengan diikuti oleh guru dan peserta didik berseragam rapi.\n\nMelalui penghormatan bendera dan pembacaan nilai perjuangan, siswa diajak meneladani keberanian, disiplin, serta semangat cinta tanah air dalam kehidupan sehari-hari.",
+      "status": "terbit",
+      "tanggal_terbit": "2026-11-10T08:00:00",
+      "gambar_sampul": "berita/berita6.png"
+    },
+    {
+      "judul": "Update Inden SPMB: 60 Anak Bergabung di SDI PK Muhammadiyah Delanggu",
+      "ringkasan": "Pendaftaran gelombang inden ditutup paling lambat 31 Oktober 2026 dengan capaian 60 pendaftar awal.",
+      "isi": "SDI PK Muhammadiyah Delanggu merilis pembaruan gelombang inden SPMB Tahun Pelajaran 2027/2028 yang mencatat 60 anak telah bergabung, dengan batas akhir pendaftaran gelombang inden pada 31 Oktober 2026.\n\nCalon wali murid dapat memperoleh informasi lanjutan melalui kontak resmi Bu Erna (085642201571) serta meninjau fasilitas unggulan seperti lab bahasa, ruang kelas ber-AC, perpustakaan, dan halaman luas.",
+      "status": "draf",
+      "tanggal_terbit": null,
+      "gambar_sampul": "berita/berita7.png"
+    }
+  ],
+
   "agenda": [],
   "tautan": []
 }
