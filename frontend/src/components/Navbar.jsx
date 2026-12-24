@@ -23,13 +23,6 @@ function Navbar() {
     { label: "Kegiatan Sekolah", path: "/layanan/kegiatan" },
   ];
 
-  const navItems = [
-    { label: "Beranda", path: "/" },
-    { label: "Berita", path: "/berita" },
-    { label: "Agenda", path: "/agenda" },
-    { label: "Kontak", path: "/kontak" },
-  ];
-
   const closeMenu = () => setMenuOpen(false);
 
   const linkClass = ({ isActive }) => (isActive ? "nav-link active" : "nav-link");
