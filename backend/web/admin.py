@@ -7,6 +7,7 @@ from .models import (
     Agenda,
     Pesan,
     Tautan,
+    TenagaPendidik,
 )
 
 
@@ -40,6 +41,21 @@ class PengurusAdmin(admin.ModelAdmin):
     search_fields = ("nama", "jabatan")
     list_filter = ("periode",)
     ordering = ("urutan", "nama")
+
+
+# ==================================================
+# Tenaga Pendidik
+# ==================================================
+
+@admin.register(TenagaPendidik)
+class TenagaPendidikAdmin(admin.ModelAdmin):
+    list_display = ("nama", "jabatan", "urutan")
+    list_display_links = ("nama",)
+    list_editable = ("urutan",)
+    search_fields = ("nama", "jabatan")
+    list_filter = ("jabatan",)
+    ordering = ("urutan", "nama")
+
 
 
 # ==================================================
@@ -112,3 +128,5 @@ class TautanAdmin(admin.ModelAdmin):
     list_display = ("nama", "url", "urutan")
     search_fields = ("nama", "url")
     ordering = ("urutan", "nama")
+
+

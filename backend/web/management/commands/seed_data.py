@@ -15,6 +15,7 @@ from web.models import (
     Berita,
     Agenda,
     Tautan,
+    TenagaPendidik
 )
 
 
@@ -53,6 +54,7 @@ class Command(BaseCommand):
             "berita",
             "agenda",
             "tautan",
+            "tenaga_pendidik"
         ]
 
         for key in required_keys:
@@ -81,6 +83,7 @@ class Command(BaseCommand):
             self.seed_berita(data["berita"])
             self.seed_agenda(data["agenda"])
             self.seed_tautan(data["tautan"])
+            self.seed_tenaga_pendidik(data["tenaga_pendidik"])
 
         self.stdout.write(
             self.style.SUCCESS(
@@ -119,9 +122,11 @@ class Command(BaseCommand):
 
         return lokasi_foto
 
+    
     def simpan_foto(self, objek, field, nama_file):
         """
         Menghubungkan foto lokal ke ImageField.
+        Jika foto yang sama sudah tersimpan, tidak mengunggah ulang.
         Jika nama_file kosong, foto lama dipertahankan.
         """
 
@@ -132,6 +137,14 @@ class Command(BaseCommand):
 
         image_field = getattr(objek, field)
 
+        nama_foto_baru = foto.name
+
+        # Jika foto yang sama sudah terpasang, lewati.
+        if image_field.name and image_field.name.endswith(
+            f"/{nama_file}"
+        ):
+            return
+
         with foto.open("rb") as file:
             image_field.save(
                 foto.name,
@@ -140,6 +153,8 @@ class Command(BaseCommand):
             )
 
         objek.save(update_fields=[field])
+
+        
 
     def seed_profil(self, data):
         profil = Profil.objects.first()
@@ -206,16 +221,56 @@ class Command(BaseCommand):
 
         self.stdout.write("Pengurus berhasil diproses.")
 
+
+    def seed_tenaga_pendidik(self, daftar):
+        for item in daftar:
+            if not item.get("nama") or not item.get("jabatan"):
+                raise CommandError(
+                    "Tenaga pendidik harus memiliki nama dan jabatan."
+                )
+
+            tenaga_pendidik, _ = TenagaPendidik.objects.update_or_create(
+                nama=item["nama"],
+                defaults={
+                    "jabatan": item["jabatan"],
+                    "urutan": item.get("urutan", 0),
+                },
+            )
+
+            self.simpan_foto(
+                tenaga_pendidik,
+                "foto",
+                item.get("foto"),
+            )
+
+        self.stdout.write(
+            "Guru dan tenaga kependidikan berhasil diproses."
+        )
+
+    
     def seed_layanan(self, daftar):
+        kategori_valid = {
+            pilihan[0]
+            for pilihan in Layanan.KATEGORI_CHOICES
+        }
+
         for item in daftar:
             if not item.get("nama"):
                 raise CommandError(
                     "Layanan harus memiliki nama."
                 )
 
+            kategori = item.get("kategori", "unggulan")
+
+            if kategori not in kategori_valid:
+                raise CommandError(
+                    f"Kategori layanan tidak valid: {kategori}"
+                )
+
             layanan, _ = Layanan.objects.update_or_create(
                 nama=item["nama"],
                 defaults={
+                    "kategori": kategori,
                     "ringkasan": item.get("ringkasan", ""),
                     "deskripsi": item.get("deskripsi", ""),
                     "urutan": item.get("urutan", 0),
@@ -229,6 +284,7 @@ class Command(BaseCommand):
             )
 
         self.stdout.write("Layanan berhasil diproses.")
+
 
     def seed_berita(self, daftar):
         for item in daftar:

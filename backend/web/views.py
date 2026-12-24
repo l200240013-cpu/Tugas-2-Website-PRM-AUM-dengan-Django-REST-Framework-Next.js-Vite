@@ -12,6 +12,7 @@ from .models import (
     Pesan,
     Profil,
     Tautan,
+    TenagaPendidik,
 )
 from .pagination import BeritaPagination
 from .permissions import IsStaffUser
@@ -25,6 +26,7 @@ from .serializers import (
     PesanSerializer,
     ProfilSerializer,
     TautanSerializer,
+    TenagaPendidikSerializer
 )
 from .throttles import PesanThrottle
 
@@ -53,11 +55,28 @@ class PengurusViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [AllowAny]
 
 
+class TenagaPendidikViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = TenagaPendidik.objects.all()
+    serializer_class = TenagaPendidikSerializer
+    permission_classes = [AllowAny]
+
+
+
 class LayananViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = Layanan.objects.all()
     serializer_class = LayananSerializer
     permission_classes = [AllowAny]
     lookup_field = "slug"
+
+    def get_queryset(self):
+        queryset = Layanan.objects.all()
+
+        kategori = self.request.query_params.get("kategori")
+
+        if kategori:
+            queryset = queryset.filter(kategori=kategori)
+
+        return queryset
+
 
 
 class BeritaViewSet(viewsets.ReadOnlyModelViewSet):

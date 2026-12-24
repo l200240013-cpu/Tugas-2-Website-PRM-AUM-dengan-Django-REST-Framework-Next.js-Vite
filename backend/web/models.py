@@ -64,8 +64,40 @@ class Pengurus(models.Model):
         return f"{self.nama} ({self.jabatan})"
 
 
-class Layanan(models.Model):
+
+class TenagaPendidik(models.Model):
     nama = models.CharField(max_length=200)
+    jabatan = models.CharField(max_length=150)
+    foto = models.ImageField(
+        upload_to="tenaga_pendidik/",
+        blank=True,
+    )
+    urutan = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        verbose_name = "Guru dan Tenaga Kependidikan"
+        verbose_name_plural = "Guru dan Tenaga Kependidikan"
+        ordering = ["urutan", "nama"]
+
+    def __str__(self):
+        return f"{self.nama} - {self.jabatan}"
+
+
+class Layanan(models.Model):
+    KATEGORI_CHOICES = [
+    ("unggulan", "Program Unggulan"),
+    ("ekstrakurikuler", "Ekstrakurikuler"),
+    ("pendidikan", "Program Pendidikan"),
+    ("kegiatan", "Kegiatan Sekolah"),
+]
+
+    nama = models.CharField(max_length=200)
+    kategori = models.CharField(
+        max_length=20,
+        choices=KATEGORI_CHOICES,
+        default="unggulan",
+        verbose_name="Kategori",
+    )
     slug = models.SlugField(max_length=220, unique=True, blank=True)
     ringkasan = models.CharField(max_length=300)
     deskripsi = models.TextField()

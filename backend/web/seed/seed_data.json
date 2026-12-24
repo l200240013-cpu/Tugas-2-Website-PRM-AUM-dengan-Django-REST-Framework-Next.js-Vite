@@ -1,26 +1,325 @@
 {
   "profil": {
-    "nama": "SD ISLAM PROGRAM KHUSUS MUHAMMADIYAH DELANGGU",
+    "nama": "SD Islam Program Khusus Muhammadiyah Delanggu",
     "nama_singkat": "SD IPK Muhammadiyah Delanggu",
-    "organisasi_induk": "Pimpinan Daerah Muhammadiyah (PDM) Kab. Klaten",
-    "tagline": "",
-    "tentang": "",
-    "sejarah": "",
-    "visi": "",
-    "misi": "",
-    "alamat": "Jl Raya Delanggu Utara Ciran, Kec. Delanggu, Kab. Klaten, Prov. Jawa Tengah",
-    "telepon": "0272555143",
+    "organisasi_induk": "Pimpinan Cabang Muhammadiyah Delanggu",
+    "tagline": "Mendidik Islami, Unggul Berprestasi, Berwawasan Global dan Cinta Tanah Air",
+    "tentang": "SD Islam Program Khusus Muhammadiyah Delanggu merupakan sekolah dasar swasta yang menyelenggarakan pendidikan formal dengan mengutamakan nilai-nilai keislaman, prestasi, wawasan global, dan cinta tanah air. Sekolah menerapkan sistem Full Day School serta mengembangkan kemampuan akademik dan non-akademik peserta didik.",
+    "sejarah": "SD Islam Program Khusus Muhammadiyah Delanggu didirikan pada tahun 2004 di bawah kepengurusan dan pengawasan Dikdasmen Muhammadiyah Cabang Delanggu. Pada awal berdirinya, kegiatan belajar mengajar dilaksanakan dengan menempati gedung SMA Muhammadiyah 2 Delanggu. Seiring bertambahnya jumlah siswa, pada tahun 2006 sekolah berpindah dan mendirikan gedung sendiri di atas tanah wakaf dari Bapak H. Muryono, S.Ag., yang terletak di Kampung Ciran, Komplek Kampus Terpadu, Jalan Raya Delanggu Utara.",
+    "visi": "Terwujudnya Sekolah Dasar Didik Islami, Unggul Berprestasi, Berwawasan Global dan Cinta Tanah Air.",
+    "misi": "Meningkatkan pemahaman dan pengamalan nilai-nilai Islam dalam kehidupan sehari-hari.\nMenumbuhkan semangat pencinta Al-Quran bagi seluruh warga sekolah.\nMengembangkan kompetensi siswa dalam bidang akademik dan non-akademik untuk meraih prestasi yang gemilang.\nMendorong penguasaan teknologi dan bahasa asing untuk menghadapi tantangan global.\nMenjalin hubungan yang baik dengan masyarakat dan pemangku kepentingan dalam mewujudkan kepedulian dan kebermanfaatan terhadap lingkungan sekitar.\nMenanamkan semangat cinta tanah air melalui kegiatan yang menumbuhkan rasa kebangsaan dan nasionalisme.\nMembangun lingkungan sekolah yang bertoleransi dalam kebhinekaan global, mencintai budaya lokal dan menjunjung nilai gotong royong.",
+    "alamat": "Jl. Raya Delanggu Utara, Ciran, Gatak, Delanggu, Klaten, Jawa Tengah 57471",
+    "telepon": "0272 555 143 / 0272 555 407",
     "email": "sdipkmuhammadiyah@gmail.com",
-    "jam_layanan": "",
-    "angka1_label": "Jumlah Guru",
-    "angka1_nilai": "21",
-    "angka2_label": "Jumlah Siswa",
-    "angka2_nilai": "370",
+    "jam_layanan": "Senin–Jumat, 07.00–15.00 WIB. Sabtu digunakan untuk kegiatan ekstrakurikuler.",
+    "angka1_label": "Tahun Berdiri",
+    "angka1_nilai": "2004",
+    "angka2_label": "Ruang Kelas",
+    "angka2_nilai": "18",
     "angka3_label": "Akreditasi",
     "angka3_nilai": "A"
   },
-  "pengurus": [],
-  "layanan": [],
+
+  "pengurus": [
+    {
+      "nama": "Pimpinan Cabang Muhammadiyah Delanggu",
+      "jabatan": "Pelindung",
+      "periode": "2026/2027",
+      "urutan": 1
+    },
+    {
+      "nama": "Ketua Majelis Dikdasmen dan PNF Muhammadiyah Cabang Delanggu",
+      "jabatan": "Penasehat",
+      "periode": "2026/2027",
+      "urutan": 2
+    },
+    {
+      "nama": "Badri, SE., S.Pd.",
+      "jabatan": "Penasehat (Kepala Sekolah)",
+      "periode": "2026/2027",
+      "urutan": 3
+    },
+    {
+      "nama": "Ika Hervita",
+      "jabatan": "Ketua Komite",
+      "periode": "2026/2027",
+      "urutan": 4
+    },
+    {
+      "nama": "Agus Muda Asmara",
+      "jabatan": "Ketua Komite",
+      "periode": "2026/2027",
+      "urutan": 5
+    },
+    {
+      "nama": "Adesta Panam Nugraha, S.Pd.",
+      "jabatan": "Sekretaris Komite",
+      "periode": "2026/2027",
+      "urutan": 6
+    },
+    {
+      "nama": "Elsa Liyanti",
+      "jabatan": "Bendahara Komite",
+      "periode": "2026/2027",
+      "urutan": 7
+    },
+    {
+      "nama": "Umi Mudrikah, SE",
+      "jabatan": "Bendahara Komite",
+      "periode": "2026/2027",
+      "urutan": 8
+    },
+    {
+      "nama": "Tri Harjanto, S.Si.",
+      "jabatan": "Humas Komite",
+      "periode": "2026/2027",
+      "urutan": 9
+    },
+    {
+      "nama": "Siti Aisyah",
+      "jabatan": "Humas Komite",
+      "periode": "2026/2027",
+      "urutan": 10
+    },
+    {
+      "nama": "Umami Elykyani",
+      "jabatan": "Humas Komite",
+      "periode": "2026/2027",
+      "urutan": 11
+    },
+    {
+      "nama": "Karla Ratna",
+      "jabatan": "Humas Komite",
+      "periode": "2026/2027",
+      "urutan": 12
+    },
+    {
+      "nama": "Bambang Jumarno",
+      "jabatan": "Humas Komite",
+      "periode": "2026/2027",
+      "urutan": 13
+    }
+  ],
+
+  "tenaga_pendidik": [
+    { "nama": "Badri, S.E. S.Pd", "jabatan": "Kepala Sekolah", "urutan": 1 },
+    { "nama": "Erna Dwi Wahyuni. S.H.I", "jabatan": "Guru - PAI (Kelas II, V)", "urutan": 2 },
+    { "nama": "Walimin, S.Pd.I. M.Pd", "jabatan": "Guru - PAI (Kelas I, IV, VI)", "urutan": 3 },
+    { "nama": "Rina Kristiana, S.Pd", "jabatan": "Guru - Kelas IV", "urutan": 4 },
+    { "nama": "Siti Maryam, S.Pd", "jabatan": "Guru - Kelas VI", "urutan": 5 },
+    { "nama": "Ida Rahmawati, S.Pt. S.Pd", "jabatan": "Guru - Kelas VI", "urutan": 6 },
+    { "nama": "Endang Dwi Nur S. S.HI", "jabatan": "Guru - PAI (Kelas III, VI)", "urutan": 7 },
+    { "nama": "Ratna Hapsari, S.Pd", "jabatan": "Guru - Kelas V", "urutan": 8 },
+    { "nama": "Sri Maryani, S.Pd", "jabatan": "Guru - Kelas I", "urutan": 9 },
+    { "nama": "Arum Widyastuti. S.Pd", "jabatan": "Guru - Kelas III", "urutan": 10 },
+    { "nama": "Ganil Listyowati, S.Pd", "jabatan": "Guru - Kelas II", "urutan": 11 },
+    { "nama": "Fitri Dwi Jayanti, S.Pd", "jabatan": "Guru - Kelas VI", "urutan": 12 },
+    { "nama": "Burhan", "jabatan": "Guru - Mulok (Kelas I-VI)", "urutan": 13 },
+    { "nama": "Siti Padilah, S.Pd.", "jabatan": "Guru - Kelas I", "urutan": 14 },
+    { "nama": "Nur Rochim P, S.Pd", "jabatan": "Guru - Kelas IV", "urutan": 15 },
+    { "nama": "Rifah Khamidah,S.Sos.I. S.Pd", "jabatan": "Guru - Kelas II", "urutan": 16 },
+    { "nama": "Iga Alifia Dita, A. Md", "jabatan": "Guru - Mulok (Kelas I-VI)", "urutan": 17 },
+    { "nama": "Siti Itasari, S.Pd", "jabatan": "Guru - Kelas V", "urutan": 18 },
+    { "nama": "Adesta Panam N, S.Pd", "jabatan": "Guru - Kelas IV", "urutan": 19 },
+    { "nama": "Sri Handayani, S.Ag", "jabatan": "Guru - Mulok (Kelas IV, V, VI)", "urutan": 20 },
+    { "nama": "Nanda Kurniawati, S.Pd", "jabatan": "Guru - Kelas III", "urutan": 21 },
+    { "nama": "Erynthia Agustin AP, S.Pd", "jabatan": "Guru - Kelas V", "urutan": 22 },
+    { "nama": "Ichsan Aliman", "jabatan": "Guru - Mulok (Kelas II, III, IV)", "urutan": 23 },
+    { "nama": "Alfia Nugraha Eni. S.Pd", "jabatan": "Guru - PJOK (Kelas I, II, III, V, VI)", "urutan": 24 },
+    { "nama": "M. Faisal Purnomosidi. S.Ag", "jabatan": "Guru - Mulok (Kelas II, III, IV)", "urutan": 25 },
+    { "nama": "An Nisa Nur Rohmah, S.Ag", "jabatan": "Guru - Mulok (Kelas I, II)", "urutan": 26 },
+    { "nama": "Ira Manuwati, S.Pd", "jabatan": "Guru - Kelas III", "urutan": 27 },
+    { "nama": "Yunightma Tessa A, S.Pd", "jabatan": "Guru - Kelas I", "urutan": 28 },
+    { "nama": "Farra Risti Qonita, S.Pd", "jabatan": "Guru - Kelas II", "urutan": 29 },
+    { "nama": "Umi Mudrikah, S.E", "jabatan": "Tata Usaha", "urutan": 30 },
+    { "nama": "Ponijo", "jabatan": "Penjaga Sekolah", "urutan": 31 },
+    { "nama": "Erlita Kartika Sari", "jabatan": "Petugas Perpustakaan", "urutan": 32 }
+  ],
+
+  "layanan": [
+    {
+      "nama": "Pendidikan Karakter",
+      "kategori": "unggulan",
+      "ringkasan": "Pembentukan karakter Islami dan kepribadian positif peserta didik.",
+      "deskripsi": "Program pendidikan karakter untuk membentuk peserta didik yang berakhlak mulia, disiplin, mandiri, bertanggung jawab, dan peduli terhadap sesama.",
+      "urutan": 1
+    },
+    {
+      "nama": "Sholat Duha dan Tadarus Pagi",
+      "kategori": "unggulan",
+      "ringkasan": "Pembiasaan ibadah melalui sholat Duha dan tadarus Al-Qur'an pada pagi hari.",
+      "deskripsi": "Kegiatan pembiasaan keagamaan untuk menanamkan kecintaan terhadap ibadah dan Al-Qur'an.",
+      "urutan": 2
+    },
+    {
+      "nama": "Budaya 5S",
+      "kategori": "unggulan",
+      "ringkasan": "Pembiasaan Senyum, Salam, Sapa, Sopan, dan Santun.",
+      "deskripsi": "Program pembentukan lingkungan sekolah yang ramah dan santun melalui penerapan budaya 5S.",
+      "urutan": 3
+    },
+    {
+      "nama": "Infaq Jumat",
+      "kategori": "unggulan",
+      "ringkasan": "Pembiasaan berbagi dan peduli melalui kegiatan infaq setiap Jumat.",
+      "deskripsi": "Kegiatan untuk menumbuhkan kepedulian sosial, keikhlasan, dan semangat berbagi.",
+      "urutan": 4
+    },
+    {
+      "nama": "Praktik Ibadah dan Kultum",
+      "kategori": "unggulan",
+      "ringkasan": "Pembelajaran praktik ibadah dan penyampaian kultum.",
+      "deskripsi": "Program untuk membiasakan peserta didik melaksanakan ibadah serta melatih keberanian menyampaikan pesan kebaikan.",
+      "urutan": 5
+    },
+    {
+      "nama": "Tapak Suci",
+      "kategori": "ekstrakurikuler",
+      "ringkasan": "Kegiatan bela diri untuk melatih kedisiplinan dan ketangkasan.",
+      "deskripsi": "Ekstrakurikuler Tapak Suci.",
+      "urutan": 1
+    },
+    {
+      "nama": "Hizbul Wathan",
+      "kategori": "ekstrakurikuler",
+      "ringkasan": "Kegiatan kepanduan untuk membentuk kemandirian dan kepemimpinan.",
+      "deskripsi": "Ekstrakurikuler Hizbul Wathan.",
+      "urutan": 2
+    },
+    {
+      "nama": "Tahfidz",
+      "kategori": "ekstrakurikuler",
+      "ringkasan": "Kegiatan menghafal dan menjaga hafalan Al-Qur'an.",
+      "deskripsi": "Ekstrakurikuler Tahfidz.",
+      "urutan": 3
+    },
+    {
+      "nama": "Qira'ah",
+      "kategori": "ekstrakurikuler",
+      "ringkasan": "Kegiatan pengembangan kemampuan membaca Al-Qur'an.",
+      "deskripsi": "Ekstrakurikuler Qira'ah.",
+      "urutan": 4
+    },
+    {
+      "nama": "Olimpiade",
+      "kategori": "ekstrakurikuler",
+      "ringkasan": "Pengembangan potensi akademik dan persiapan kompetisi.",
+      "deskripsi": "Ekstrakurikuler Olimpiade.",
+      "urutan": 5
+    },
+    {
+      "nama": "Drumband",
+      "kategori": "ekstrakurikuler",
+      "ringkasan": "Kegiatan musik kelompok untuk melatih kekompakan dan kreativitas.",
+      "deskripsi": "Ekstrakurikuler Drumband.",
+      "urutan": 6
+    },
+    {
+      "nama": "Renang",
+      "kategori": "ekstrakurikuler",
+      "ringkasan": "Kegiatan olahraga untuk mengembangkan kebugaran dan keterampilan berenang.",
+      "deskripsi": "Ekstrakurikuler Renang.",
+      "urutan": 7
+    },
+    {
+      "nama": "Panahan",
+      "kategori": "ekstrakurikuler",
+      "ringkasan": "Kegiatan olahraga untuk melatih fokus dan ketelitian.",
+      "deskripsi": "Ekstrakurikuler Panahan.",
+      "urutan": 8
+    },
+    {
+      "nama": "TIK",
+      "kategori": "ekstrakurikuler",
+      "ringkasan": "Pengembangan keterampilan teknologi informasi dan komunikasi.",
+      "deskripsi": "Ekstrakurikuler TIK.",
+      "urutan": 9
+    },
+    {
+      "nama": "Seni Lukis",
+      "kategori": "ekstrakurikuler",
+      "ringkasan": "Pengembangan kreativitas melalui seni rupa.",
+      "deskripsi": "Ekstrakurikuler Seni Lukis.",
+      "urutan": 10
+    },
+    {
+      "nama": "Futsal",
+      "kategori": "ekstrakurikuler",
+      "ringkasan": "Kegiatan olahraga untuk melatih kebugaran dan kerja sama tim.",
+      "deskripsi": "Ekstrakurikuler Futsal.",
+      "urutan": 11
+    },
+    {
+      "nama": "Lifeskill",
+      "kategori": "ekstrakurikuler",
+      "ringkasan": "Pengembangan keterampilan praktis dalam kehidupan sehari-hari.",
+      "deskripsi": "Ekstrakurikuler Lifeskill.",
+      "urutan": 12
+    },
+    {
+      "nama": "Bahasa Inggris",
+      "kategori": "ekstrakurikuler",
+      "ringkasan": "Pengembangan kemampuan berbahasa Inggris.",
+      "deskripsi": "Ekstrakurikuler Bahasa Inggris.",
+      "urutan": 13
+    },
+    {
+      "nama": "Pendidikan Full Day School",
+      "kategori": "pendidikan",
+      "ringkasan": "Sistem pembelajaran sehari penuh dari Senin hingga Jumat.",
+      "deskripsi": "SD IPK Muhammadiyah Delanggu menerapkan sistem Full Day School dengan kegiatan pembelajaran pada hari Senin sampai Jumat.",
+      "urutan": 1
+    },
+    {
+      "nama": "Pendidikan Al-Qur'an dan Tahfidz",
+      "kategori": "pendidikan",
+      "ringkasan": "Pembelajaran Al-Qur'an dan pengembangan hafalan peserta didik.",
+      "deskripsi": "Pembelajaran keislaman yang mencakup pengenalan, pembacaan, dan penghafalan Al-Qur'an.",
+      "urutan": 2
+    },
+    {
+      "nama": "Pendidikan Keislaman",
+      "kategori": "pendidikan",
+      "ringkasan": "Pembelajaran agama untuk membentuk pemahaman dan pengamalan nilai Islam.",
+      "deskripsi": "Pendidikan keislaman mencakup Akidah Akhlak, Al-Qur'an Hadis, Fikih, dan Siroh.",
+      "urutan": 3
+    },
+    {
+      "nama": "Outing Class",
+      "kategori": "kegiatan",
+      "ringkasan": "Kegiatan belajar di luar kelas melalui pengalaman langsung.",
+      "deskripsi": "Kegiatan pembelajaran di luar kelas untuk memperluas wawasan dan pengalaman peserta didik.",
+      "urutan": 1
+    },
+    {
+      "nama": "Pondok Ramadhan",
+      "kategori": "kegiatan",
+      "ringkasan": "Kegiatan pembinaan keislaman selama bulan Ramadhan.",
+      "deskripsi": "Kegiatan untuk meningkatkan pemahaman agama dan kebiasaan ibadah peserta didik selama bulan Ramadhan.",
+      "urutan": 2
+    },
+    {
+      "nama": "Bakti Sosial",
+      "kategori": "kegiatan",
+      "ringkasan": "Kegiatan menumbuhkan kepedulian terhadap masyarakat.",
+      "deskripsi": "Kegiatan sosial untuk menanamkan kepedulian, empati, dan semangat berbagi.",
+      "urutan": 3
+    },
+    {
+      "nama": "Manasik Haji",
+      "kategori": "kegiatan",
+      "ringkasan": "Pengenalan tata cara ibadah haji melalui praktik.",
+      "deskripsi": "Kegiatan praktik untuk mengenalkan tahapan dan tata cara pelaksanaan ibadah haji kepada peserta didik.",
+      "urutan": 4
+    },
+    {
+      "nama": "Akhirussanah",
+      "kategori": "kegiatan",
+      "ringkasan": "Kegiatan penutup tahun ajaran dan apresiasi perjalanan belajar siswa.",
+      "deskripsi": "Kegiatan akhir tahun ajaran sebagai bentuk apresiasi terhadap proses pembelajaran dan perkembangan peserta didik.",
+      "urutan": 5
+    }
+  ],
 
   "berita": [
     {

@@ -8,6 +8,7 @@ app_name = "web"
 router = DefaultRouter()
 router.register("profil", views.ProfilViewSet, basename="profil")
 router.register("pengurus", views.PengurusViewSet, basename="pengurus")
+router.register("tenaga-pendidik",views.TenagaPendidikViewSet,basename="tenaga-pendidik")
 router.register("layanan", views.LayananViewSet, basename="layanan")
 router.register("berita", views.BeritaViewSet, basename="berita")
 router.register("agenda", views.AgendaViewSet, basename="agenda")

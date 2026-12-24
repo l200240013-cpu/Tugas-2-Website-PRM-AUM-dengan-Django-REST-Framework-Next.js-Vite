@@ -8,6 +8,7 @@ from .models import (
     Agenda,
     Pesan,
     Tautan,
+    TenagaPendidik,
 )
 
 BATAS_GAMBAR = 4 * 1024 * 1024  # 4 MB
@@ -32,6 +33,15 @@ class PengurusSerializer(serializers.ModelSerializer):
         model = Pengurus
         fields = "__all__"
 
+
+# ==================================================
+# SERIALIZER Tenaga Pendidik
+# ==================================================
+
+class TenagaPendidikSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = TenagaPendidik
+        fields = "__all__"
 
 # ==================================================
 # SERIALIZER LAYANAN / PROGRAM
