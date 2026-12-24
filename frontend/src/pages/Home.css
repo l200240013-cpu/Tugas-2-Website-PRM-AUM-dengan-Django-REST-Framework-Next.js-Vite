@@ -1,0 +1,308 @@
+.home {
+  width: 100%;
+}
+
+.home,
+.home * {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.hero-section {
+  min-height: 620px;
+
+  background: linear-gradient(90deg, rgba(8, 48, 31, 0.88), rgba(8, 48, 31, 0.55), rgba(8, 48, 31, 0.12)), url("/images/foto_sekolah.jpeg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+}
+
+.hero-overlay {
+  width: 86%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 80px 0;
+}
+
+.hero-content {
+  max-width: 680px;
+  color: white;
+}
+
+.hero-label {
+  display: inline-block;
+  color: #f4c542;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.hero-content h1 {
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.15;
+  font-weight: 800;
+  margin: 0 0 22px;
+}
+
+.hero-content p {
+  max-width: 570px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 32px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 15px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.hero-button.primary {
+  background: #f4c542;
+  color: #174d35;
+}
+
+.hero-button.primary:hover {
+  background: #e6b92e;
+}
+
+.hero-button.secondary {
+  border: 1px solid white;
+  color: white;
+}
+
+.hero-button.secondary:hover {
+  background: white;
+  color: #174d35;
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 540px;
+    background-position: center;
+  }
+
+  .hero-overlay {
+    width: 90%;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 34px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* =========================
+   PROFILE SECTION
+========================= */
+
+.profile-section {
+  width: 100%;
+  padding: 100px 0;
+  background: #ffffff;
+}
+
+.profile-container {
+  width: 86%;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 75px;
+}
+
+/* PROFILE IMAGE */
+
+.profile-image {
+  position: relative;
+  height: 480px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e8eee9;
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-image-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+
+  color: white;
+}
+
+.profile-image-label strong {
+  font-size: 18px;
+}
+
+.profile-image-label span {
+  font-size: 13px;
+}
+
+/* PROFILE CONTENT */
+
+.profile-content {
+  max-width: 600px;
+}
+
+.section-label {
+  display: inline-block;
+  color: #176b45;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.profile-content h2 {
+  color: #174d35;
+  font-size: clamp(30px, 3.5vw, 43px);
+  line-height: 1.25;
+  margin-bottom: 25px;
+}
+
+.profile-content p {
+  color: #666666;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+/* PROFILE FEATURES */
+
+.profile-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.profile-features div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 13px;
+  border-left: 3px solid #f4c542;
+}
+
+.profile-features strong {
+  color: #176b45;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.profile-features span {
+  color: #777777;
+  font-size: 12px;
+}
+
+/* PROFILE BUTTON */
+
+.profile-button {
+  display: inline-block;
+  padding: 14px 23px;
+  background: #176b45;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: 0.2s;
+}
+
+.profile-button:hover {
+  background: #0d4931;
+}
+
+.profile-button span {
+  margin-left: 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .profile-container {
+    width: 90%;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .profile-image {
+    height: 400px;
+  }
+
+  .profile-content {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-section {
+    padding: 65px 0;
+  }
+
+  .profile-image {
+    height: 300px;
+  }
+
+  .profile-content h2 {
+    font-size: 30px;
+  }
+
+  .profile-features {
+    gap: 10px;
+  }
+
+  .profile-features strong {
+    font-size: 17px;
+  }
+
+  .profile-features span {
+    font-size: 10px;
+  }
+}
