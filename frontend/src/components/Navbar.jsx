@@ -1,108 +1,62 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
+import { useAuth, useSite } from "../lib/contexts";
 import "./Navbar.css";
 
+const MENU = [
+  { label: "Beranda", path: "/" },
+  { label: "Profil", path: "/profil" },
+  { label: "Layanan", path: "/layanan" },
+  { label: "Berita", path: "/berita" },
+  { label: "Agenda", path: "/agenda" },
+  { label: "Kontak", path: "/kontak" },
+];
+
+export function Logo({ ukuran = 46 }) {
+  const [gagal, setGagal] = useState(false);
+  // Letakkan berkas logo di public/logo-muhammadiyah.svg (lihat README).
+  if (gagal) {
+    return (
+      <div className="navbar-logo" style={{ width: ukuran, height: ukuran }} aria-hidden="true">
+        SD
+      </div>
+    );
+  }
+  return <img className="navbar-logo-img" src="/images/logo_sekolah.png" alt="" width={ukuran} height={ukuran} onError={() => setGagal(true)} />;
+}
+
 function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const profilItems = [
-    { label: "Profil Sekolah", path: "/profil" },
-    { label: "Sejarah", path: "/profil/sejarah" },
-    { label: "Visi dan Misi", path: "/profil/visi-misi" },
-    { label: "Guru dan Tenaga Kependidikan", path: "/tenaga-pendidik" },
-    { label: "Pengurus", path: "/pengurus" },
-  ];
-
-  const programItems = [
-    { label: "Program Unggulan", path: "/layanan/unggulan" },
-    { label: "Program Pendidikan", path: "/layanan/pendidikan" },
-  ];
-
-  const kegiatanItems = [
-    { label: "Ekstrakurikuler", path: "/layanan/ekstrakurikuler" },
-    { label: "Kegiatan Sekolah", path: "/layanan/kegiatan" },
-  ];
-
-  const closeMenu = () => setMenuOpen(false);
-
-  const linkClass = ({ isActive }) => (isActive ? "nav-link active" : "nav-link");
+  const { profil } = useSite();
+  const { masuk } = useAuth();
+  const [terbuka, setTerbuka] = useState(false);
+  const tutup = () => setTerbuka(false);
 
   return (
-    <header className="site-header">
-      <div className="header-container">
-        <Link to="/" className="site-brand" onClick={closeMenu}>
-          <div className="brand-logo">
-            <img src="/images/logo_sekolah.jpg" alt="Logo SD IPK Muhammadiyah Delanggu" />
-          </div>
+    <header className="navbar">
+      <Link to="/" className="navbar-brand" onClick={tutup}>
+        <Logo />
+        <div className="navbar-school">
+          <strong>{profil?.nama_singkat || "SD IPK Muhammadiyah"}</strong>
+          <span>Delanggu, Klaten</span>
+        </div>
+      </Link>
 
-          <div className="brand-text">
-            <strong>SD IPK Muhammadiyah Delanggu</strong>
-            {/* <span>Delanggu, Klaten</span> */}
-          </div>
+      <button type="button" className="navbar-toggle" aria-expanded={terbuka} aria-controls="menu-utama" aria-label={terbuka ? "Tutup menu" : "Buka menu"} onClick={() => setTerbuka((t) => !t)}>
+        <span />
+        <span />
+        <span />
+      </button>
+
+      <nav id="menu-utama" className={`navbar-menu${terbuka ? " open" : ""}`} aria-label="Menu utama">
+        {MENU.map((item) => (
+          <NavLink key={item.path} to={item.path} end={item.path === "/"} onClick={tutup} className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            {item.label}
+          </NavLink>
+        ))}
+        <Link to={masuk ? "/kelola" : "/masuk"} className="btn btn-primary btn-sm" onClick={tutup}>
+          {masuk ? "Dashboard" : "Masuk"}
         </Link>
-
-        <button type="button" className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Buka menu navigasi" aria-expanded={menuOpen}>
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
-        <nav className={`main-navigation ${menuOpen ? "menu-open" : ""}`}>
-          <NavLink to="/" end className={linkClass} onClick={closeMenu}>
-            Beranda
-          </NavLink>
-
-          <div className="navigation-dropdown">
-            <button type="button" className="nav-link dropdown-button">
-              Tentang <span className="dropdown-arrow">▾</span>
-            </button>
-
-            <div className="dropdown-content">
-              {profilItems.map((item) => (
-                <NavLink key={item.path} to={item.path} className={linkClass} onClick={closeMenu}>
-                  {item.label}
-                </NavLink>
-              ))}
-            </div>
-          </div>
-
-          <div className="navigation-dropdown">
-            <button type="button" className="nav-link dropdown-button">
-              Pembelajaran <span className="dropdown-arrow">▾</span>
-            </button>
-
-            <div className="dropdown-content">
-              {programItems.map((item) => (
-                <NavLink key={item.path} to={item.path} className={linkClass} onClick={closeMenu}>
-                  {item.label}
-                </NavLink>
-              ))}
-            </div>
-          </div>
-
-          <div className="navigation-dropdown">
-            <button type="button" className="nav-link dropdown-button">
-              Kegiatan <span className="dropdown-arrow">▾</span>
-            </button>
-
-            <div className="dropdown-content">
-              {kegiatanItems.map((item) => (
-                <NavLink key={item.path} to={item.path} className={linkClass} onClick={closeMenu}>
-                  {item.label}
-                </NavLink>
-              ))}
-            </div>
-          </div>
-
-          <NavLink to="/berita" className={linkClass} onClick={closeMenu}>
-            Berita
-          </NavLink>
-
-          <NavLink to="/kontak" className={linkClass} onClick={closeMenu}>
-            Kontak
-          </NavLink>
-        </nav>
-      </div>
+      </nav>
     </header>
   );
 }
