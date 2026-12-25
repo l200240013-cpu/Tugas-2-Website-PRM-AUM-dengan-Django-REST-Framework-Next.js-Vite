@@ -4,10 +4,14 @@ import { ErrorBox, HeroHalaman, Kosong, Loading } from "../components/Ui";
 import { getLayanan } from "../lib/api";
 import { KATEGORI_LAYANAN } from "../lib/format";
 import { useFetch, usePageTitle } from "../lib/hooks";
+import { useSearchParams } from "react-router";
+
 
 export default function Layanan() {
   usePageTitle("Layanan & Program", "Program unggulan, pendidikan, ekstrakurikuler, dan kegiatan sekolah.");
-  const [kategori, setKategori] = useState("");
+  const [params, setParams] = useSearchParams();
+  const kategori = params.get("kategori") || "";
+  const setKategori = (nilai) => setParams(nilai ? { kategori: nilai } : {});
   const { data, error, loading, muatUlang } = useFetch((s) => getLayanan(kategori || undefined, s), [kategori]);
 
   return (

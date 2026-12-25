@@ -125,3 +125,36 @@
     margin-top: 14px;
   }
 }
+
+.nav-drop { position: relative; }
+button.nav-link {
+  background: none;
+  border-width: 0 0 2px;
+  border-style: solid;
+  font-family: inherit;
+  cursor: pointer;
+}
+.nav-drop-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 210px;
+  padding: 8px 0;
+  background: #fff;
+  border: 1px solid #eeeeea;
+  border-radius: 10px;
+  box-shadow: 0 12px 24px rgba(15, 61, 42, 0.12);
+}
+.nav-drop-menu a {
+  display: block;
+  padding: 10px 16px;
+  color: #444;
+  font-size: 14px;
+  text-decoration: none;
+}
+.nav-drop-menu a:hover { background: #f0f2f0; color: #176b45; }
+
+@media (max-width: 960px) {
+  button.nav-link { width: 100%; text-align: left; border-bottom-width: 1px; }
+  .nav-drop-menu { position: static; border: 0; box-shadow: none; }
+}
