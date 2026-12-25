@@ -42,7 +42,7 @@ export default function Beranda() {
           <h1>
             {baris.length ? baris.map((b, i) => <span key={i}>{b}{i < baris.length - 1 ? "," : ""}</span>) : profil.nama}
           </h1>
-          <p className="hero-text">{potong(profil.tentang, 210)}</p>
+          <p className="hero-text">{potong(profil.tentang, 320)}</p>
           <div className="hero-cta">
             <Link to="/profil" className="btn btn-gold">Lihat Cerita Kami</Link>
             <Link to="/kontak" className="btn btn-ghost">Hubungi Kami</Link>
