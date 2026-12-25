@@ -158,3 +158,16 @@ button.nav-link {
   button.nav-link { width: 100%; text-align: left; border-bottom-width: 1px; }
   .nav-drop-menu { position: static; border: 0; box-shadow: none; }
 }
+
+.nav-drop {
+  position: relative;
+}
+
+.nav-drop-menu {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  z-index: 100;
+}
