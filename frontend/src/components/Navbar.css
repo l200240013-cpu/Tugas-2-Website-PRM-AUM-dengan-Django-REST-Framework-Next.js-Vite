@@ -1,7 +1,7 @@
 .navbar {
   width: 100%;
   min-height: 82px;
-  padding: 12px max(20px, calc((100vw - var(--max)) / 2 + 20px));
+  padding: 12px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
