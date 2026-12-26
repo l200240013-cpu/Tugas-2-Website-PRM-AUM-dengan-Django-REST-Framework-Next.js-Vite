@@ -20,7 +20,10 @@ COPY . .
 RUN SECRET_KEY=hanya-untuk-build python manage.py collectstatic --noinput
 
 # Jalankan sebagai user biasa, bukan root
-RUN useradd --create-home appuser && chown -R appuser /app
+RUN mkdir -p /app/media \
+    && useradd --create-home appuser \
+    && chown -R appuser /app
+    
 USER appuser
 
 EXPOSE 8000
