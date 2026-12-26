@@ -143,6 +143,7 @@
       "kategori": "unggulan",
       "ringkasan": "Pembentukan karakter Islami dan kepribadian positif peserta didik.",
       "deskripsi": "Program pendidikan karakter untuk membentuk peserta didik yang berakhlak mulia, disiplin, mandiri, bertanggung jawab, dan peduli terhadap sesama.",
+      "gambar": "layanan/pendidikan_karakter.jpg",
       "urutan": 1
     },
     {
@@ -150,6 +151,7 @@
       "kategori": "unggulan",
       "ringkasan": "Pembiasaan ibadah melalui sholat Duha dan tadarus Al-Qur'an pada pagi hari.",
       "deskripsi": "Kegiatan pembiasaan keagamaan untuk menanamkan kecintaan terhadap ibadah dan Al-Qur'an.",
+      "gambar": "layanan/sholat_tadarus.jpeg",
       "urutan": 2
     },
     {
@@ -157,6 +159,7 @@
       "kategori": "unggulan",
       "ringkasan": "Pembiasaan Senyum, Salam, Sapa, Sopan, dan Santun.",
       "deskripsi": "Program pembentukan lingkungan sekolah yang ramah dan santun melalui penerapan budaya 5S.",
+      "gambar": "layanan/5S.png",
       "urutan": 3
     },
     {
@@ -164,6 +167,7 @@
       "kategori": "unggulan",
       "ringkasan": "Pembiasaan berbagi dan peduli melalui kegiatan infaq setiap Jumat.",
       "deskripsi": "Kegiatan untuk menumbuhkan kepedulian sosial, keikhlasan, dan semangat berbagi.",
+      "gambar": "layanan/infaq.webp",
       "urutan": 4
     },
     {
@@ -171,6 +175,7 @@
       "kategori": "unggulan",
       "ringkasan": "Pembelajaran praktik ibadah dan penyampaian kultum.",
       "deskripsi": "Program untuk membiasakan peserta didik melaksanakan ibadah serta melatih keberanian menyampaikan pesan kebaikan.",
+      "gambar": "layanan/kultum.jpeg",
       "urutan": 5
     },
     {
@@ -382,14 +387,16 @@
   ],
 
   "agenda": [],
-  "tautan": [{
-    "nama": "Instagram",
-    "url": "https://www.instagram.com/sdipk_muhdela/",
-    "urutan": 1
-  },
-  {
-    "nama": "PP Muhammadiyah",
-    "url": "https://muhammadiyah.or.id/",
-    "urutan": 2
-  }]
+  "tautan": [
+    {
+      "nama": "Instagram",
+      "url": "https://www.instagram.com/sdipk_muhdela/",
+      "urutan": 1
+    },
+    {
+      "nama": "PP Muhammadiyah",
+      "url": "https://muhammadiyah.or.id/",
+      "urutan": 2
+    }
+  ]
 }
