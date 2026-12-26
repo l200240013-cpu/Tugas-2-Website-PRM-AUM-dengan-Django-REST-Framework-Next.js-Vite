@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: sdipk
+      POSTGRES_USER: sdipk
+      POSTGRES_PASSWORD: sdipk-lokal
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sdipk -d sdipk"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      SECRET_KEY: ganti-dengan-kunci-panjang-acak-minimal-50-karakter-untuk-produksi
+      DEBUG: "False"
+      ALLOWED_HOSTS: localhost,127.0.0.1
+      CSRF_TRUSTED_ORIGINS: http://localhost:8000
+      CORS_ALLOWED_ORIGINS: http://localhost:8080
+      DATABASE_URL: postgres://sdipk:sdipk-lokal@db:5432/sdipk
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - media_data:/app/media
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3"
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000/api
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  db_data: {}
+  media_data: {}

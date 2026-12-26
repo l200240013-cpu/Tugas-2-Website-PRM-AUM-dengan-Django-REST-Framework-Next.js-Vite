@@ -382,5 +382,14 @@
   ],
 
   "agenda": [],
-  "tautan": []
+  "tautan": [{
+    "nama": "Instagram",
+    "url": "https://www.instagram.com/sdipk_muhdela/",
+    "urutan": 1
+  },
+  {
+    "nama": "PP Muhammadiyah",
+    "url": "https://muhammadiyah.or.id/",
+    "urutan": 2
+  }]
 }
