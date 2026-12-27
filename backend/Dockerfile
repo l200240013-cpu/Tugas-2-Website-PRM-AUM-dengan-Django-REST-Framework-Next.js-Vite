@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.14-slim
 
 # uv: pengelola paket yang dipakai proyek ini
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
@@ -27,4 +27,4 @@ RUN mkdir -p /app/media \
 USER appuser
 
 EXPOSE 8000
-CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3"]
+CMD ["sh", "-c", "python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers 2"]
