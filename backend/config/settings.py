@@ -154,3 +154,21 @@ SPECTACULAR_SETTINGS = {
     'TITLE': 'API Website SD IPK Muhammadiyah Delanggu',
     'VERSION': '1.0.0',
 }
+
+# Gambar unggahan: Supabase Storage (S3) bila variabelnya diisi, selain itu folder lokal.
+SUPABASE_S3_ENDPOINT = os.environ.get("SUPABASE_S3_ENDPOINT")
+if SUPABASE_S3_ENDPOINT:
+    STORAGES["default"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "endpoint_url": SUPABASE_S3_ENDPOINT,
+            "region_name": os.environ.get("SUPABASE_S3_REGION", "eu-west-1"),
+            "access_key": os.environ["SUPABASE_S3_ACCESS_KEY"],
+            "secret_key": os.environ["SUPABASE_S3_SECRET_KEY"],
+            "bucket_name": os.environ.get("SUPABASE_S3_BUCKET", "media"),
+            "custom_domain": os.environ["MEDIA_PUBLIC_DOMAIN"],
+            "file_overwrite": False,
+            "default_acl": None,
+            "querystring_auth": False,
+        },
+    }

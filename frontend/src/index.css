@@ -436,6 +436,9 @@ ol {
   aspect-ratio: 16/10;
   background: var(--green-100);
   overflow: hidden;
+  .card-media { text-decoration: none; }
+  .card-media:has(.ph) { aspect-ratio: 16 / 6; }   /* kotak inisial dipendekkan */
+  .card-media .ph { font-size: 1.8rem; opacity: 0.85; }
 }
 .card-body {
   padding: 20px;
