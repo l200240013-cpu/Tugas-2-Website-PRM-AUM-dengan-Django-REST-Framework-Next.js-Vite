@@ -18,7 +18,12 @@ def env_list(name, default=""):
 
 SECRET_KEY = os.environ["SECRET_KEY"]
 DEBUG = os.environ.get("DEBUG", "False") == "True"
-ALLOWED_HOSTS = env_list("ALLOWED_HOSTS") + [".vercel.app", ".danangestu.my.id", "localhost", "127.0.0.1"]
+ALLOWED_HOSTS = env_list("ALLOWED_HOSTS") + [
+    ".vercel.app",
+    "api.sd-ipk-muhammadiyah-delanggu.danangestu.my.id",
+    "localhost",
+    "127.0.0.1",
+]
 CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
 CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS")
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
