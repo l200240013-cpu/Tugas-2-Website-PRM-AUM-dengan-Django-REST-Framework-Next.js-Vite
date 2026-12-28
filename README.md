@@ -138,7 +138,7 @@ uv run python manage.py test
 
 | Layanan | URL | Platform | Alasan |
 | --- | --- | --- | --- |
-| Frontend | [ISI: https://domain-FE] | Vercel | Familiran dengan platformnya |
+| Frontend | https://sd-ipk-muhammadiyah-delanggu.danangestu.my.id | Vercel | Familiran dengan platformnya |
 | API | https://api.sd-ipk-muhammadiyah-delanggu.danangestu.my.id/api/ | Vercel | Familiran dengan platfornnya |
 | Dokumentasi API | https://api.sd-ipk-muhammadiyah-delanggu.danangestu.my.id/api/docs/ | Drf | Mudah dipakai |
 | Database | - | PostgreSQL | Kapabilitas lengkap |
