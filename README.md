@@ -178,3 +178,5 @@ Lihat `backend/.env.example` dan `frontend/.env.example`. Nilai rahasia hanya di
 - Access token berlaku 5 menit dan refresh token 1 hari (bawaan Simple JWT).
 - **Saat kedaluwarsa:** jika API membalas 401, frontend meminta access token baru memakai refresh token lalu mengulang permintaan sekali. Jika gagal, token dihapus dan pengguna harus login lagi.
 
+## LINK VIDEO DEMO 
+https://drive.google.com/file/d/1___xwwYWpaYX0A7xnTkbA0RdEWr_uv_-/view?usp=sharing
